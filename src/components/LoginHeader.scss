@@ -18,7 +18,7 @@
   object-fit: contain;
 }
 
-.login-title {
+.login-header-title {
   margin: 0;
   padding: 0;
   width: 319px;
@@ -42,7 +42,7 @@
     gap: 12px;
   }
 
-  .login-title {
+  .login-header-title {
     font-size: 28px;
   }
 
@@ -53,7 +53,7 @@
 }
 
 @media (max-width: 360px) {
-  .login-title {
+  .login-header-title {
     font-size: 24px;
   }
 

@@ -63,7 +63,7 @@ const HomePage: React.FC = () => {
               title="待办任务"
               value={taskStatusCount.todo}
               prefix={<ClockCircleOutlined />}
-              valueStyle={{ color: '#667eea' }}
+              styles={{ content: { color: '#667eea' } }}
             />
           </Card>
         </Col>
@@ -73,7 +73,7 @@ const HomePage: React.FC = () => {
               title="进行中"
               value={taskStatusCount.inProgress}
               prefix={<LoadingOutlined />}
-              valueStyle={{ color: '#f093fb' }}
+              styles={{ content: { color: '#f093fb' } }}
             />
           </Card>
         </Col>
@@ -83,7 +83,7 @@ const HomePage: React.FC = () => {
               title="已完成"
               value={taskStatusCount.completed}
               prefix={<CheckCircleOutlined />}
-              valueStyle={{ color: '#4facfe' }}
+              styles={{ content: { color: '#4facfe' } }}
             />
           </Card>
         </Col>
@@ -93,7 +93,7 @@ const HomePage: React.FC = () => {
               title="总任务数"
               value={taskStatusCount.total}
               prefix={<CalendarOutlined />}
-              valueStyle={{ color: '#764ba2' }}
+              styles={{ content: { color: '#764ba2' } }}
             />
           </Card>
         </Col>
@@ -168,7 +168,7 @@ const HomePage: React.FC = () => {
                     title="周完成率"
                     value={statisticsData.weeklyCompletionRate}
                     suffix="%"
-                    valueStyle={{ color: '#667eea' }}
+                    styles={{ content: { color: '#667eea' } }}
                   />
                 </Card>
               </Col>
@@ -178,7 +178,7 @@ const HomePage: React.FC = () => {
                     title="平均完成时间"
                     value={statisticsData.averageCompletionTime}
                     suffix="小时"
-                    valueStyle={{ color: '#f093fb' }}
+                    styles={{ content: { color: '#f093fb' } }}
                   />
                 </Card>
               </Col>
@@ -187,7 +187,7 @@ const HomePage: React.FC = () => {
                   <Statistic
                     title="最高效工作日"
                     value={statisticsData.mostProductiveDay}
-                    valueStyle={{ color: '#4facfe' }}
+                    styles={{ content: { color: '#4facfe' } }}
                   />
                 </Card>
               </Col>
@@ -196,7 +196,7 @@ const HomePage: React.FC = () => {
                   <Statistic
                     title="本周总任务数"
                     value={statisticsData.thisWeekTotalTasks}
-                    valueStyle={{ color: '#764ba2' }}
+                    styles={{ content: { color: '#764ba2' } }}
                   />
                 </Card>
               </Col>

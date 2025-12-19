@@ -23,6 +23,7 @@ import {
 } from '@ant-design/icons';
 import { useTaskContext } from '../context/TaskContext';
 import { useCompanionContext } from '../context/CompanionContext';
+import { useTagContext } from '../context/TagContext';
 import './TaskManagementPage.scss';
 import type { Task } from '../types';
 
@@ -32,6 +33,7 @@ const { Option } = Select;
 const TaskManagementPage: React.FC = () => {
   const { tasks, addTask, updateTask, deleteTask } = useTaskContext();
   const { selectedCompanion } = useCompanionContext();
+  const { categories, tags } = useTagContext();
   const [isModalVisible, setIsModalVisible] = useState(false);
   const [editingTask, setEditingTask] = useState<Task | null>(null);
   const [form] = Form.useForm();
@@ -95,14 +97,21 @@ const TaskManagementPage: React.FC = () => {
       setInteractionContent(content);
       // 播放生成的语音内容，使用MiniMax语音合成引擎
       await speakText(content, { 
-        pitch: 1.3, // 稍微提高音调，更符合Judy活泼的性格
-        speed: 1.1  // 稍微提高语速，更有活力
+        voice: 'female-1', // 24岁年轻女性音色
+        pitch: 1.4, // 提高音调，符合活力充沛、积极向上的特质，带有适度卡通化特点
+        speed: 1.2, // 稍快语速，体现活力
+        volume: 1.0 // 正常音量
       });
     } catch (error) {
       console.error('生成互动内容失败:', error);
       const fallbackContent = '今天也是元气满满的一天呀！';
       setInteractionContent(fallbackContent);
-      await speakText(fallbackContent);
+      await speakText(fallbackContent, { 
+        voice: 'female-1', // 24岁年轻女性音色
+        pitch: 1.4, // 提高音调，符合活力充沛、积极向上的特质，带有适度卡通化特点
+        speed: 1.2, // 稍快语速，体现活力
+        volume: 1.0 // 正常音量
+      });
     } finally {
       setIsGenerating(false);
     }
@@ -158,9 +167,7 @@ const TaskManagementPage: React.FC = () => {
         } else {
           addTask({
             ...taskData,
-            status: 'todo',
-            userId: '1',
-            tags: []
+            status: 'todo'
           });
         }
         setIsModalVisible(false);
@@ -358,6 +365,15 @@ const TaskManagementPage: React.FC = () => {
                                 </span>
                               )}
                             </div>
+                            {task.tags && task.tags.length > 0 && (
+                              <div className="task-tags">
+                                {task.tags.map((tag, index) => (
+                                  <Tag key={index} color="blue" className="task-tag">
+                                    {tag}
+                                  </Tag>
+                                ))}
+                              </div>
+                            )}
                           </div>
                         </div>
                         <div className="task-actions-container">
@@ -486,11 +502,20 @@ const TaskManagementPage: React.FC = () => {
             label="任务分类"
           >
             <Select placeholder="请选择分类">
-              <Option value="工作">工作</Option>
-              <Option value="学习">学习</Option>
-              <Option value="个人">个人</Option>
-              <Option value="健康">健康</Option>
-              <Option value="娱乐">娱乐</Option>
+              {categories.map(category => (
+                <Option key={category.id} value={category.name}>{category.name}</Option>
+              ))}
+            </Select>
+          </Form.Item>
+
+          <Form.Item
+            name="tags"
+            label="任务标签"
+          >
+            <Select placeholder="请选择标签" mode="multiple" allowClear>
+              {tags.map(tag => (
+                <Option key={tag.id} value={tag.name}>{tag.name}</Option>
+              ))}
             </Select>
           </Form.Item>
 

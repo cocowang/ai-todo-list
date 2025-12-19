@@ -1,6 +1,7 @@
 import React, { createContext, useState, useEffect } from 'react';
 import type { ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { safeStorage } from '../utils/storage';
 
 interface User {
   id: string;
@@ -30,17 +31,18 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
 
   // 检查本地存储中的用户信息
   useEffect(() => {
-    const storedUser = localStorage.getItem('user');
-    if (storedUser) {
-      try {
-        const parsedUser = JSON.parse(storedUser);
-        setUser(parsedUser);
+    try {
+      const storedUser = safeStorage.get<User | null>('user', null);
+      if (storedUser) {
+        setUser(storedUser);
         setIsAuthenticated(true);
-      } catch (error) {
-        localStorage.removeItem('user');
       }
+    } catch (error) {
+      console.error('Failed to load user from storage:', error);
+      safeStorage.remove('user');
+    } finally {
+      setLoading(false);
     }
-    setLoading(false);
   }, []);
 
   // 加密密码的简单实现（实际项目中应使用更安全的加密方式）
@@ -50,15 +52,17 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   };
 
   // 模拟用户数据存储（实际项目中应使用后端数据库）
-  const getUsersFromStorage = (): Record<string, { username: string; password: string }> => {
-    const users = localStorage.getItem('users');
-    return users ? JSON.parse(users) : {};
+  const getUsersFromStorage = (): Record<string, { id: string; username: string; password: string }> => {
+    return safeStorage.get<Record<string, { id: string; username: string; password: string }>>('users', {});
   };
 
-  const saveUserToStorage = (username: string, hashedPassword: string): void => {
+  const saveUserToStorage = (username: string, hashedPassword: string): string => {
     const users = getUsersFromStorage();
-    users[username] = { username, password: hashedPassword };
-    localStorage.setItem('users', JSON.stringify(users));
+    // 生成唯一的用户ID，使用用户名的哈希值加上时间戳，确保同一用户始终使用相同ID
+    const userId = `user-${btoa(username)}-${username.length}`;
+    users[username] = { id: userId, username, password: hashedPassword };
+    safeStorage.set('users', users);
+    return userId;
   };
 
   const login = async (username: string, password: string): Promise<void> => {
@@ -72,12 +76,12 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
 
       if (userData && userData.password === hashPassword(password)) {
         const loggedInUser: User = {
-          id: Date.now().toString(),
+          id: userData.id,
           username: userData.username
         };
         setUser(loggedInUser);
         setIsAuthenticated(true);
-        localStorage.setItem('user', JSON.stringify(loggedInUser));
+        safeStorage.set('user', loggedInUser);
         navigate('/dashboard');
       } else {
         throw new Error('用户名或密码错误');
@@ -117,7 +121,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   const logout = (): void => {
     setUser(null);
     setIsAuthenticated(false);
-    localStorage.removeItem('user');
+    safeStorage.remove('user');
     navigate('/login');
   };
 

@@ -280,7 +280,6 @@ const TagManagementPage: React.FC = () => {
           form={tagForm}
           layout="vertical"
           initialValues={{
-            categoryId: 'category-1',
             color: '#1890ff'
           }}
         >
@@ -306,16 +305,7 @@ const TagManagementPage: React.FC = () => {
             <Input placeholder="请输入图标代码（可选）" />
           </Form.Item>
 
-          <Form.Item
-            name="categoryId"
-            label="标签分类"
-          >
-            <Select>
-              {categories.map(category => (
-                <Option key={category.id} value={category.id}>{category.name}</Option>
-              ))}
-            </Select>
-          </Form.Item>
+
 
           <Form.Item className="form-actions">
             <Space>

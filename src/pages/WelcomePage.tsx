@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Modal, Form, Input, Button, Tabs } from 'antd';
 import { UserOutlined, LockOutlined, MailOutlined } from '@ant-design/icons';
-import PositiveQuoteParticleSystem from '../components/PositiveQuoteParticleSystem';
+import ThreeParticleSystem from '../components/ThreeParticleSystem';
 import './WelcomePage.scss';
 
 const { TabPane } = Tabs;
@@ -83,7 +83,7 @@ const WelcomePage: React.FC = () => {
   return (
     <div className="welcome-page">
       {/* 3D粒子系统 */}
-      <PositiveQuoteParticleSystem 
+      <ThreeParticleSystem 
         onNavigate={handleNavigate}
       />
       

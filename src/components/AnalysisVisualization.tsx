@@ -152,7 +152,7 @@ const AnalysisVisualization: React.FC<AnalysisVisualizationProps> = ({ analysisR
               title="任务完成率"
               value={analysisResult.completionRate}
               suffix="%"
-              valueStyle={{ color: '#667eea' }}
+              styles={{ content: { color: '#667eea' } }}
             />
           </Card>
         </Col>
@@ -162,7 +162,7 @@ const AnalysisVisualization: React.FC<AnalysisVisualizationProps> = ({ analysisR
               title="平均完成时间"
               value={analysisResult.averageCompletionTime}
               suffix="小时"
-              valueStyle={{ color: '#f093fb' }}
+              styles={{ content: { color: '#f093fb' } }}
             />
           </Card>
         </Col>
@@ -171,7 +171,7 @@ const AnalysisVisualization: React.FC<AnalysisVisualizationProps> = ({ analysisR
             <Statistic
               title="最高效工作日"
               value={analysisResult.mostProductiveDay}
-              valueStyle={{ color: '#4facfe' }}
+              styles={{ content: { color: '#4facfe' } }}
             />
           </Card>
         </Col>
@@ -185,7 +185,7 @@ const AnalysisVisualization: React.FC<AnalysisVisualizationProps> = ({ analysisR
                 analysisResult.taskDistribution.status.completed +
                 analysisResult.taskDistribution.status.overdue
               }
-              valueStyle={{ color: '#764ba2' }}
+              styles={{ content: { color: '#764ba2' } }}
             />
           </Card>
         </Col>

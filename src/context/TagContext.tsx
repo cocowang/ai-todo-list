@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useState, useEffect, type ReactNode } from 'react';
 import type { Tag, TagCreate, TagUpdate, Category, CategoryCreate, CategoryUpdate } from '../types/tag';
 import { useAuth } from './AuthContext';
+import { safeStorage, getUserStorageKey } from '../utils/storage';
 
 // 标签上下文类型
 interface TagContextType {
@@ -20,19 +21,14 @@ interface TagContextType {
   getTagById: (id: string) => Tag | undefined;
   searchTags: (query: string) => Tag[];
   filterTagsByCategory: (categoryId: string) => Tag[];
+  
+  // 备份和恢复
+  backupTagsAndCategories: () => boolean;
+  restoreTagsAndCategories: () => boolean;
 }
 
 // 创建标签上下文
 const TagContext = createContext<TagContextType | undefined>(undefined);
-
-// 为不同用户生成唯一的存储键
-const getTagsStorageKey = (userId: string): string => {
-  return `energy-task-management-tags-${userId}`;
-};
-
-const getCategoriesStorageKey = (userId: string): string => {
-  return `energy-task-management-categories-${userId}`;
-};
 
 // 标签提供者组件
 export const TagProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
@@ -48,72 +44,17 @@ export const TagProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
   useEffect(() => {
     if (user) {
       // 加载分类
-      const categoriesKey = getCategoriesStorageKey(user.id);
-      const savedCategories = localStorage.getItem(categoriesKey);
-      if (savedCategories) {
-        try {
-          const parsedCategories = JSON.parse(savedCategories);
-          setCategories(parsedCategories.map((category: any) => ({
-            ...category,
-            createdAt: new Date(category.createdAt),
-            updatedAt: new Date(category.updatedAt)
-          })));
-        } catch (error) {
-          console.error('Failed to parse categories from localStorage:', error);
-          // 初始化默认分类
-          const defaultCategories: Category[] = [
-            {
-              id: `category-1-${user.id}`,
-              name: '未分类',
-              color: '#8c8c8c',
-              userId: user.id,
-              createdAt: new Date(),
-              updatedAt: new Date()
-            },
-            {
-              id: `category-2-${user.id}`,
-              name: '工作',
-              color: '#1890ff',
-              userId: user.id,
-              createdAt: new Date(),
-              updatedAt: new Date()
-            },
-            {
-              id: `category-3-${user.id}`,
-              name: '个人',
-              color: '#52c41a',
-              userId: user.id,
-              createdAt: new Date(),
-              updatedAt: new Date()
-            },
-            {
-              id: `category-4-${user.id}`,
-              name: '学习',
-              color: '#faad14',
-              userId: user.id,
-              createdAt: new Date(),
-              updatedAt: new Date()
-            },
-            {
-              id: `category-5-${user.id}`,
-              name: '健康',
-              color: '#f5222d',
-              userId: user.id,
-              createdAt: new Date(),
-              updatedAt: new Date()
-            },
-            {
-              id: `category-6-${user.id}`,
-              name: '娱乐',
-              color: '#722ed1',
-              userId: user.id,
-              createdAt: new Date(),
-              updatedAt: new Date()
-            }
-          ];
-          setCategories(defaultCategories);
-          localStorage.setItem(categoriesKey, JSON.stringify(defaultCategories));
-        }
+      const categoriesKey = getUserStorageKey(user.id, 'categories');
+      const savedCategories = safeStorage.get<Category[]>(categoriesKey, []);
+      
+      if (savedCategories.length > 0) {
+        // 处理日期对象的转换
+        const parsedCategories = savedCategories.map((category: any) => ({
+          ...category,
+          createdAt: new Date(category.createdAt),
+          updatedAt: new Date(category.updatedAt)
+        }));
+        setCategories(parsedCategories);
       } else {
         // 初始化默认分类
         const defaultCategories: Category[] = [
@@ -167,78 +108,21 @@ export const TagProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
           }
         ];
         setCategories(defaultCategories);
-        localStorage.setItem(getCategoriesStorageKey(user.id), JSON.stringify(defaultCategories));
+        safeStorage.set(categoriesKey, defaultCategories);
       }
       
       // 加载标签
-      const tagsKey = getTagsStorageKey(user.id);
-      const savedTags = localStorage.getItem(tagsKey);
-      if (savedTags) {
-        try {
-          const parsedTags = JSON.parse(savedTags);
-          setTags(parsedTags.map((tag: any) => ({
-            ...tag,
-            createdAt: new Date(tag.createdAt),
-            updatedAt: new Date(tag.updatedAt)
-          })));
-        } catch (error) {
-          console.error('Failed to parse tags from localStorage:', error);
-          // 初始化默认标签
-          const defaultTags: Tag[] = [
-            {
-              id: `tag-1-${user.id}`,
-              name: '工作任务',
-              color: '#1890ff',
-              categoryId: `category-2-${user.id}`,
-              categoryName: '工作',
-              userId: user.id,
-              createdAt: new Date(),
-              updatedAt: new Date()
-            },
-            {
-              id: `tag-2-${user.id}`,
-              name: '个人事项',
-              color: '#52c41a',
-              categoryId: `category-3-${user.id}`,
-              categoryName: '个人',
-              userId: user.id,
-              createdAt: new Date(),
-              updatedAt: new Date()
-            },
-            {
-              id: `tag-3-${user.id}`,
-              name: '学习计划',
-              color: '#faad14',
-              categoryId: `category-4-${user.id}`,
-              categoryName: '学习',
-              userId: user.id,
-              createdAt: new Date(),
-              updatedAt: new Date()
-            },
-            {
-              id: `tag-4-${user.id}`,
-              name: '健身锻炼',
-              color: '#f5222d',
-              categoryId: `category-5-${user.id}`,
-              categoryName: '健康',
-              userId: user.id,
-              createdAt: new Date(),
-              updatedAt: new Date()
-            },
-            {
-              id: `tag-5-${user.id}`,
-              name: '休闲娱乐',
-              color: '#722ed1',
-              categoryId: `category-6-${user.id}`,
-              categoryName: '娱乐',
-              userId: user.id,
-              createdAt: new Date(),
-              updatedAt: new Date()
-            }
-          ];
-          setTags(defaultTags);
-          localStorage.setItem(tagsKey, JSON.stringify(defaultTags));
-        }
+      const tagsKey = getUserStorageKey(user.id, 'tags');
+      const savedTags = safeStorage.get<Tag[]>(tagsKey, []);
+      
+      if (savedTags.length > 0) {
+        // 处理日期对象的转换
+        const parsedTags = savedTags.map((tag: any) => ({
+          ...tag,
+          createdAt: new Date(tag.createdAt),
+          updatedAt: new Date(tag.updatedAt)
+        }));
+        setTags(parsedTags);
       } else {
         // 初始化默认标签
         const defaultTags: Tag[] = [
@@ -294,7 +178,7 @@ export const TagProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
           }
         ];
         setTags(defaultTags);
-        localStorage.setItem(getTagsStorageKey(user.id), JSON.stringify(defaultTags));
+        safeStorage.set(tagsKey, defaultTags);
       }
     } else {
       setCategories([]);
@@ -305,18 +189,66 @@ export const TagProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
   // 保存分类到本地存储
   useEffect(() => {
     if (user) {
-      const categoriesKey = getCategoriesStorageKey(user.id);
-      localStorage.setItem(categoriesKey, JSON.stringify(categories));
+      const categoriesKey = getUserStorageKey(user.id, 'categories');
+      safeStorage.set(categoriesKey, categories);
     }
   }, [categories, user]);
 
   // 保存标签到本地存储
   useEffect(() => {
     if (user) {
-      const tagsKey = getTagsStorageKey(user.id);
-      localStorage.setItem(tagsKey, JSON.stringify(tags));
+      const tagsKey = getUserStorageKey(user.id, 'tags');
+      safeStorage.set(tagsKey, tags);
     }
   }, [tags, user]);
+
+  // 备份标签和分类数据
+  const backupTagsAndCategories = (): boolean => {
+    if (!user) return false;
+    
+    const categoriesKey = getUserStorageKey(user.id, 'categories');
+    const tagsKey = getUserStorageKey(user.id, 'tags');
+    
+    const categoriesBackup = safeStorage.backup(categoriesKey);
+    const tagsBackup = safeStorage.backup(tagsKey);
+    
+    return categoriesBackup && tagsBackup;
+  };
+
+  // 恢复标签和分类数据
+  const restoreTagsAndCategories = (): boolean => {
+    if (!user) return false;
+    
+    const categoriesKey = getUserStorageKey(user.id, 'categories');
+    const tagsKey = getUserStorageKey(user.id, 'tags');
+    
+    const categoriesRestored = safeStorage.restore(categoriesKey);
+    const tagsRestored = safeStorage.restore(tagsKey);
+    
+    if (categoriesRestored || tagsRestored) {
+      // 重新加载数据
+      const savedCategories = safeStorage.get<Category[]>(categoriesKey, []);
+      const savedTags = safeStorage.get<Tag[]>(tagsKey, []);
+      
+      // 处理日期对象的转换
+      const parsedCategories = savedCategories.map((category: any) => ({
+        ...category,
+        createdAt: new Date(category.createdAt),
+        updatedAt: new Date(category.updatedAt)
+      }));
+      
+      const parsedTags = savedTags.map((tag: any) => ({
+        ...tag,
+        createdAt: new Date(tag.createdAt),
+        updatedAt: new Date(tag.updatedAt)
+      }));
+      
+      setCategories(parsedCategories);
+      setTags(parsedTags);
+    }
+    
+    return categoriesRestored && tagsRestored;
+  };
 
   // 添加分类
   const addCategory = (category: Omit<CategoryCreate, 'userId'>) => {
@@ -529,7 +461,11 @@ export const TagProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
       deleteTag,
       getTagById,
       searchTags,
-      filterTagsByCategory
+      filterTagsByCategory,
+      
+      // 备份和恢复
+      backupTagsAndCategories,
+      restoreTagsAndCategories
     }}>
       {children}
     </TagContext.Provider>

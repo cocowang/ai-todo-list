@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useState, useEffect, type ReactNode } from 'react';
 import { useAuth } from './AuthContext';
 import type { Task } from '../types';
+import { safeStorage, getUserStorageKey } from '../utils/storage';
 
 interface TaskContextType {
   tasks: Task[];
@@ -9,14 +10,11 @@ interface TaskContextType {
   deleteTask: (id: string) => void;
   completeTask: (id: string) => void;
   getTasksByStatus: (status: Task['status']) => Task[];
+  backupTasks: () => boolean;
+  restoreTasks: () => boolean;
 }
 
 const TaskContext = createContext<TaskContextType | undefined>(undefined);
-
-// 为不同用户生成唯一的存储键
-const getTaskStorageKey = (userId: string): string => {
-  return `energy-task-management-tasks-${userId}`;
-};
 
 export const TaskProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const { user } = useAuth();
@@ -25,24 +23,18 @@ export const TaskProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   // 当用户变化时，加载对应用户的任务
   useEffect(() => {
     if (user) {
-      const storageKey = getTaskStorageKey(user.id);
-      const savedTasks = localStorage.getItem(storageKey);
-      if (savedTasks) {
-        try {
-          const parsedTasks = JSON.parse(savedTasks);
-          setTasks(parsedTasks.map((task: any) => ({
-            ...task,
-            createdAt: new Date(task.createdAt),
-            updatedAt: new Date(task.updatedAt),
-            dueDate: new Date(task.dueDate)
-          })));
-        } catch (error) {
-          console.error('Failed to parse tasks from localStorage:', error);
-          setTasks([]);
-        }
-      } else {
-        setTasks([]);
-      }
+      const storageKey = getUserStorageKey(user.id, 'tasks');
+      const savedTasks = safeStorage.get<Task[]>(storageKey, []);
+      
+      // 处理日期对象的转换
+      const parsedTasks = savedTasks.map((task: any) => ({
+        ...task,
+        createdAt: new Date(task.createdAt),
+        updatedAt: new Date(task.updatedAt),
+        dueDate: new Date(task.dueDate)
+      }));
+      
+      setTasks(parsedTasks);
     } else {
       setTasks([]);
     }
@@ -51,10 +43,36 @@ export const TaskProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   // 保存任务到本地存储
   useEffect(() => {
     if (user) {
-      const storageKey = getTaskStorageKey(user.id);
-      localStorage.setItem(storageKey, JSON.stringify(tasks));
+      const storageKey = getUserStorageKey(user.id, 'tasks');
+      safeStorage.set(storageKey, tasks);
     }
   }, [tasks, user]);
+
+  // 备份任务数据
+  const backupTasks = (): boolean => {
+    if (!user) return false;
+    const storageKey = getUserStorageKey(user.id, 'tasks');
+    return safeStorage.backup(storageKey);
+  };
+
+  // 恢复任务数据
+  const restoreTasks = (): boolean => {
+    if (!user) return false;
+    const storageKey = getUserStorageKey(user.id, 'tasks');
+    const success = safeStorage.restore(storageKey);
+    if (success) {
+      // 重新加载数据
+      const savedTasks = safeStorage.get<Task[]>(storageKey, []);
+      const parsedTasks = savedTasks.map((task: any) => ({
+        ...task,
+        createdAt: new Date(task.createdAt),
+        updatedAt: new Date(task.updatedAt),
+        dueDate: new Date(task.dueDate)
+      }));
+      setTasks(parsedTasks);
+    }
+    return success;
+  };
 
   const addTask = (task: Omit<Task, 'id' | 'createdAt' | 'updatedAt' | 'userId'>) => {
     if (!user) {
@@ -126,7 +144,9 @@ export const TaskProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       updateTask, 
       deleteTask, 
       completeTask,
-      getTasksByStatus
+      getTasksByStatus,
+      backupTasks,
+      restoreTasks
     }}>
       {children}
     </TaskContext.Provider>

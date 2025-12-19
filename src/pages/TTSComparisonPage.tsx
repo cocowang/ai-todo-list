@@ -111,7 +111,7 @@ const TTSComparisonPage: React.FC = () => {
                 title={`${getEngineName()}响应时间`}
                 value={performanceData['minimax']?.responseTime || 0}
                 suffix="ms"
-                valueStyle={{ color: '#1890ff' }}
+                styles={{ content: { color: '#1890ff' } }}
               />
             </Card>
           </Col>
