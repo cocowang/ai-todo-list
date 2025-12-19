@@ -45,10 +45,28 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     }
   }, []);
 
-  // 加密密码的简单实现（实际项目中应使用更安全的加密方式）
-  const hashPassword = (password: string): string => {
-    // 这里使用简单的哈希算法，实际项目中应使用 bcrypt 或 Argon2
-    return btoa(password);
+  // 使用更安全的密码哈希算法
+  const hashPassword = async (password: string): Promise<string> => {
+    // 使用 SHA-256 配合盐值进行密码哈希
+    const salt = 'energy-task-management-salt-2025';
+    try {
+      // 尝试使用更安全的 SHA-256 哈希
+      const encoder = new TextEncoder();
+      const data = encoder.encode(salt + password);
+      const buffer = await crypto.subtle.digest('SHA-256', data);
+      const hashArray = Array.from(new Uint8Array(buffer));
+      return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+    } catch {
+      // 降级方案：如果 crypto API 不可用，使用简单的哈希
+      // 使用更复杂的自定义哈希算法作为降级方案
+      let hash = 0;
+      for (let i = 0; i < (salt + password).length; i++) {
+        const char = (salt + password).charCodeAt(i);
+        hash = ((hash << 5) - hash) + char;
+        hash = hash & hash; // Convert to 32bit integer
+      }
+      return Math.abs(hash).toString(16).padStart(8, '0');
+    }
   };
 
   // 模拟用户数据存储（实际项目中应使用后端数据库）
@@ -74,15 +92,20 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
       const users = getUsersFromStorage();
       const userData = users[username];
 
-      if (userData && userData.password === hashPassword(password)) {
-        const loggedInUser: User = {
-          id: userData.id,
-          username: userData.username
-        };
-        setUser(loggedInUser);
-        setIsAuthenticated(true);
-        safeStorage.set('user', loggedInUser);
-        navigate('/dashboard');
+      if (userData) {
+        const hashedPassword = await hashPassword(password);
+        if (userData.password === hashedPassword) {
+          const loggedInUser: User = {
+            id: userData.id,
+            username: userData.username
+          };
+          setUser(loggedInUser);
+          setIsAuthenticated(true);
+          safeStorage.set('user', loggedInUser);
+          navigate('/dashboard');
+        } else {
+          throw new Error('用户名或密码错误');
+        }
       } else {
         throw new Error('用户名或密码错误');
       }
@@ -105,7 +128,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
         throw new Error('用户名已存在');
       }
 
-      const hashedPassword = hashPassword(password);
+      const hashedPassword = await hashPassword(password);
       saveUserToStorage(username, hashedPassword);
 
       // 注册成功后自动登录
