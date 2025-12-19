@@ -1,0 +1,104 @@
+.home-page {
+  .page-title {
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 24px;
+    color: #333;
+  }
+
+  .stats-row {
+    margin-bottom: 24px;
+
+    .stat-card {
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      transition: all 0.3s ease;
+      border: none;
+
+      &:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+      }
+
+      .ant-statistic-title {
+        font-size: 14px;
+        color: #666;
+      }
+
+      .ant-statistic-content {
+        font-size: 32px;
+        font-weight: bold;
+      }
+    }
+  }
+
+  .main-content {
+    .content-card {
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      border: none;
+      height: 100%;
+
+      .ant-card-head {
+        border-bottom: 1px solid #f0f0f0;
+        border-radius: 12px 12px 0 0;
+        background-color: #fafafa;
+
+        .ant-card-head-title {
+          font-size: 18px;
+          font-weight: bold;
+          color: #333;
+        }
+      }
+    }
+
+    .task-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-weight: 500;
+      font-size: 16px;
+    }
+
+    .priority-tag {
+      font-size: 12px;
+    }
+
+    .task-description {
+      .due-date {
+        color: #666;
+        font-size: 13px;
+        margin-top: 8px;
+      }
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 0;
+      color: #999;
+    }
+
+    .mini-stat-card {
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      border: 1px solid #f0f0f0;
+      transition: all 0.3s ease;
+
+      &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      }
+
+      .ant-statistic-title {
+        font-size: 13px;
+        color: #666;
+      }
+
+      .ant-statistic-content {
+        font-size: 24px;
+        font-weight: bold;
+      }
+    }
+  }
+}

@@ -1,0 +1,488 @@
+.task-management-page {
+  // 确保页面底部有足够的安全边距
+  min-height: calc(100vh - 32px);
+  padding-bottom: 32px;
+  box-sizing: border-box;
+
+  .page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+
+    .page-title {
+      font-size: 28px;
+      font-weight: bold;
+      margin: 0;
+      color: #333;
+    }
+
+    .add-task-btn {
+      background: var(--gradient-primary-start);
+      background: -webkit-linear-gradient(135deg, var(--gradient-primary-start) 0%, var(--gradient-primary-end) 100%);
+      background: linear-gradient(135deg, var(--gradient-primary-start) 0%, var(--gradient-primary-end) 100%);
+      border: none;
+      border-radius: 8px;
+      padding: 8px 20px;
+      font-size: 16px;
+      font-weight: 500;
+
+      &:hover {
+        background: var(--gradient-hover-start);
+        background: -webkit-linear-gradient(135deg, var(--gradient-hover-start) 0%, var(--gradient-hover-end) 100%);
+        background: linear-gradient(135deg, var(--gradient-hover-start) 0%, var(--gradient-hover-end) 100%);
+      }
+    }
+  }
+
+  // 主内容区域布局
+  .main-content-wrapper {
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-start;
+    position: relative;
+    margin-top: 20px; // 向上移动12px
+    gap: 40px;
+  }
+
+  // 角色形象容器
+  .companion-image-container {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 1;
+    width: 35%;
+    max-width: 300px;
+    height: auto;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    margin-top: 0;
+    padding-top: 0;
+    transition: all 0.3s ease;
+
+    @media (max-width: 1200px) {
+      position: static;
+      transform: none;
+      width: 100%;
+      max-width: none;
+      margin-bottom: 24px;
+      order: -1;
+    }
+  }
+
+  // 角色形象
+  .companion-image {
+    width: 100%;
+    height: auto;
+    max-height: 500px;
+    object-fit: contain;
+    transition: all 0.3s ease;
+
+    @media (max-width: 1200px) {
+      max-height: 300px;
+    }
+
+    @media (max-width: 768px) {
+      max-height: 200px;
+    }
+  }
+
+  // 角色主题色卡片
+  .character-card {
+    position: fixed;
+    bottom: 32px; // 添加底部安全距离
+    left: 0;
+    width: 24%;
+    height: auto;
+    min-height: 100px;
+    border-radius: 16px 16px 16px 16px; // 改为完整的圆角
+    box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.08);
+    z-index: 10;
+    margin-left: calc(17.5% - 12% + 8.5%); // 向右移动1.5%（相对于之前的位置）
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    padding: 16px;
+    transition: all 0.3s ease;
+    
+    // 响应式设计
+    @media (max-width: 1200px) {
+      width: 50%;
+      margin-left: 25%;
+      min-height: 80px;
+    }
+    
+    @media (max-width: 768px) {
+      width: 80%;
+      margin-left: 10%;
+      min-height: 70px;
+    }
+    
+    .character-card-content {
+      width: 100%;
+      text-align: center;
+    }
+    
+    .interaction-content {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      font-size: 14px;
+      font-weight: 500;
+      color: #333;
+    }
+    
+    .interaction-text {
+      animation: fadeIn 0.8s ease-in-out;
+      line-height: 1.4;
+    }
+    
+    .loading-dots {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    
+    .loading-dots .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #666;
+      animation: bounce 1.4s infinite ease-in-out both;
+    }
+    
+    .loading-dots .dot:nth-child(1) {
+      animation-delay: -0.32s;
+    }
+    
+    .loading-dots .dot:nth-child(2) {
+      animation-delay: -0.16s;
+    }
+    
+    // 渐入动画
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    // 加载动画
+    @keyframes bounce {
+      0%, 80%, 100% {
+        transform: scale(0);
+      }
+      40% {
+        transform: scale(1);
+      }
+    }
+  }
+
+  .filter-card {
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    border: none;
+    margin-bottom: 24px;
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .filter-item {
+      flex: 1;
+      min-width: 200px;
+
+      &:first-child {
+        flex: 2;
+      }
+    }
+
+    .search-input {
+      border-radius: 8px;
+      height: 40px;
+    }
+
+    .filter-select {
+      border-radius: 8px;
+      height: 40px;
+      width: 100%;
+    }
+  }
+
+  .task-list-card {
+      width: 70%;
+      min-height: 300px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      border: none;
+      position: relative;
+      z-index: 2;
+
+      @media (max-width: 1200px) {
+        width: 100%;
+      }
+
+      .ant-card-head {
+        border-bottom: 1px solid #f0f0f0;
+        border-radius: 12px 12px 0 0;
+        background-color: #fafafa;
+        padding: 12px 20px;
+        min-height: auto;
+
+        .ant-card-head-title {
+          font-size: 18px;
+          font-weight: bold;
+          color: #333;
+          padding: 0;
+        }
+      }
+
+      .ant-card-body {
+        padding: 16px;
+      }
+
+      .task-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-bottom: 16px;
+      }
+
+      .task-item-card {
+        border: 1px solid #f0f0f0;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        transition: all 0.3s ease;
+        overflow: hidden;
+
+        &:hover {
+          box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+          transform: translateY(-1px);
+        }
+
+        .ant-card-body {
+          padding: 12px;
+        }
+      }
+
+      .task-content-wrapper {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        width: 100%;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
+      @media (max-width: 768px) {
+        .task-content-wrapper {
+          flex-direction: column;
+        }
+
+        .task-actions-container {
+          align-items: flex-start;
+          margin-top: 16px;
+          padding-top: 16px;
+          border-top: 1px solid #f0f0f0;
+          width: 100%;
+        }
+
+        .task-due-date {
+          text-align: left;
+          min-width: auto;
+        }
+
+        .task-meta {
+          margin-left: 32px;
+        }
+      }
+
+      .task-content {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .task-header {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 12px;
+        flex-wrap: wrap;
+
+        .ant-checkbox {
+          transform: scale(1.2);
+          margin-top: 2px;
+          flex-shrink: 0;
+        }
+
+        .task-title {
+          flex: 1;
+          font-weight: 500;
+          font-size: 16px;
+          transition: all 0.3s ease;
+          word-break: break-word;
+          min-width: 0;
+          display: -webkit-box;
+          -webkit-line-clamp: 1;
+          -webkit-box-orient: vertical;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          max-height: 1.2em;
+          line-height: 1.2;
+
+          &.completed {
+            text-decoration: line-through;
+            color: #999;
+          }
+        }
+
+        .priority-tag {
+          white-space: nowrap;
+          margin-top: 2px;
+          flex-shrink: 0;
+        }
+      }
+
+      .task-actions {
+        display: flex;
+        gap: 8px;
+        align-items: flex-start;
+        flex-shrink: 0;
+      }
+
+      .task-actions-container {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+
+      .task-due-date {
+        font-size: 12px;
+        color: #666;
+        text-align: right;
+        min-width: 120px;
+      }
+
+      .task-meta {
+        margin-left: 32px;
+        font-size: 14px;
+
+        .task-description {
+          color: #666;
+          margin-bottom: 8px;
+          line-height: 1.4;
+          word-break: break-word;
+          display: -webkit-box;
+          -webkit-line-clamp: 2;
+          -webkit-box-orient: vertical;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          max-height: 2.8em; /* 2行 * 1.4行高 = 2.8em */
+        }
+
+        .task-details {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 12px;
+          margin-bottom: 8px;
+
+          .detail-item {
+            color: #666;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+          }
+        }
+
+        .task-tags {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 8px;
+        }
+
+        .task-tag {
+          background-color: #f0f0f0;
+          color: #666;
+          border: none;
+          border-radius: 4px;
+          font-size: 12px;
+        }
+      }
+
+      .empty-state {
+        text-align: center;
+        padding: 60px 0;
+        color: #999;
+        background-color: #fafafa;
+        border-radius: 8px;
+        margin: 20px 0;
+      }
+
+      .pagination-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-top: 24px;
+        padding: 16px;
+        background-color: #fafafa;
+        border-radius: 0 0 8px 8px;
+        border-top: 1px solid #f0f0f0;
+      }
+  }
+
+  .task-modal {
+    .ant-modal-header {
+      border-bottom: 1px solid #f0f0f0;
+      border-radius: 12px 12px 0 0;
+      background: var(--gradient-primary-start);
+      background: -webkit-linear-gradient(135deg, var(--gradient-primary-start) 0%, var(--gradient-primary-end) 100%);
+      background: linear-gradient(135deg, var(--gradient-primary-start) 0%, var(--gradient-primary-end) 100%);
+
+      .ant-modal-title {
+        color: white;
+        font-weight: bold;
+      }
+
+      .ant-modal-close {
+        color: white;
+      }
+    }
+
+    .ant-modal-body {
+      padding: 24px;
+    }
+
+    .ant-form-item {
+      margin-bottom: 20px;
+    }
+
+    .ant-input, .ant-select-selector, .ant-picker, .ant-input-number {
+      border-radius: 8px;
+    }
+
+    .ant-input-textarea {
+      border-radius: 8px;
+    }
+
+    .form-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+      margin-top: 32px;
+      padding-top: 20px;
+      border-top: 1px solid #f0f0f0;
+    }
+  }
+}

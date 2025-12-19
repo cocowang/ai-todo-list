@@ -1,0 +1,64 @@
+.login-header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.login-logo {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+}
+
+.login-frame {
+  width: 56px;
+  height: 57px;
+  object-fit: contain;
+}
+
+.login-title {
+  margin: 0;
+  padding: 0;
+  width: 319px;
+  height: 79px;
+  line-height: 90px;
+  letter-spacing: 0;
+  color: #ffffff;
+  font-family: "DFPZongYiW7-GB", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", SimHei, Arial, Helvetica, sans-serif;
+  font-size: 36px;
+  font-weight: normal;
+  text-align: left;
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  .login-header {
+    margin-bottom: 16px;
+  }
+
+  .login-logo {
+    gap: 12px;
+  }
+
+  .login-title {
+    font-size: 28px;
+  }
+
+  .login-frame {
+    width: 48px;
+    height: 49px;
+  }
+}
+
+@media (max-width: 360px) {
+  .login-title {
+    font-size: 24px;
+  }
+
+  .login-frame {
+    width: 40px;
+    height: 41px;
+  }
+}

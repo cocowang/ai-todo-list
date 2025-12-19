@@ -1,0 +1,221 @@
+.analysis-page {
+  .page-title {
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 24px;
+    color: #333;
+  }
+
+  .data-selection-card {
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    border: none;
+    margin-bottom: 24px;
+
+    .data-selection-header {
+      margin-bottom: 20px;
+
+      .section-title {
+        font-size: 20px;
+        font-weight: bold;
+        color: #333;
+        margin: 0;
+      }
+    }
+
+    .selection-controls {
+      display: flex;
+      align-items: center;
+    }
+
+    .selection-item {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-right: 24px;
+      margin-bottom: 16px;
+
+      .item-label {
+        font-size: 14px;
+        font-weight: 500;
+        color: #666;
+      }
+
+      .range-picker {
+        border-radius: 8px;
+        min-width: 300px;
+      }
+
+      .data-type-select {
+        border-radius: 8px;
+        min-width: 200px;
+      }
+    }
+
+    .analyze-btn {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border: none;
+      border-radius: 8px;
+      padding: 8px 24px;
+      font-size: 16px;
+      font-weight: 500;
+      margin-bottom: 16px;
+
+      &:hover {
+        background: linear-gradient(135deg, #5a6fd8 0%, #6a418c 100%);
+      }
+    }
+  }
+
+  .reports-section {
+    .section-title {
+      font-size: 20px;
+      font-weight: bold;
+      color: #333;
+      margin: 0 0 20px 0;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .history-reports-card {
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      border: none;
+      height: 100%;
+
+      .report-item {
+        border-radius: 8px;
+        margin-bottom: 8px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+
+        &:hover {
+          background-color: #f5f7fa;
+        }
+
+        &.active {
+          background-color: rgba(102, 126, 234, 0.1);
+          border-left: 4px solid #667eea;
+        }
+
+        .report-item-content {
+          padding: 12px;
+        }
+
+        .report-title {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          font-weight: 500;
+          color: #333;
+          margin-bottom: 4px;
+
+          .report-icon {
+            color: #667eea;
+          }
+        }
+
+        .report-date {
+          font-size: 13px;
+          color: #666;
+          margin-bottom: 4px;
+        }
+
+        .report-created {
+          font-size: 12px;
+          color: #999;
+        }
+      }
+    }
+
+    .report-detail-card {
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      border: none;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+
+      .download-btn {
+        background: var(--gradient-primary-start);
+        background: -webkit-linear-gradient(135deg, var(--gradient-primary-start) 0%, var(--gradient-primary-end) 100%);
+        background: linear-gradient(135deg, var(--gradient-primary-start) 0%, var(--gradient-primary-end) 100%);
+        border: none;
+        border-radius: 8px;
+        padding: 8px 20px;
+        font-size: 14px;
+        font-weight: 500;
+
+        &:hover {
+          background: var(--gradient-hover-start);
+          background: -webkit-linear-gradient(135deg, var(--gradient-hover-start) 0%, var(--gradient-hover-end) 100%);
+          background: linear-gradient(135deg, var(--gradient-hover-start) 0%, var(--gradient-hover-end) 100%);
+        }
+      }
+
+      .report-content {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .report-header-info {
+        padding: 16px;
+        background-color: #fafafa;
+        border-radius: 8px;
+        margin-bottom: 24px;
+
+        .report-meta {
+          display: flex;
+          align-items: center;
+          gap: 16px;
+          margin-bottom: 8px;
+        }
+
+        .report-type-tag {
+          font-size: 12px;
+          font-weight: 500;
+        }
+
+        .report-time-range {
+          font-size: 14px;
+          color: #666;
+        }
+
+        .report-created-date {
+          font-size: 13px;
+          color: #999;
+        }
+      }
+
+      .report-body {
+        flex: 1;
+        padding: 0 16px 16px 16px;
+
+        .report-text {
+          line-height: 1.8;
+          color: #333;
+          font-size: 15px;
+          text-align: justify;
+        }
+      }
+
+      .empty-report {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: #999;
+        padding: 60px 0;
+        background-color: #fafafa;
+        border-radius: 8px;
+        margin: 0 16px 16px 16px;
+      }
+    }
+  }
+}

@@ -1,0 +1,158 @@
+.tts-comparison-page {
+  padding: 20px;
+  background-color: #f5f5f5;
+  min-height: 100vh;
+}
+
+.page-title {
+  text-align: center;
+  margin-bottom: 30px;
+  color: #1890ff;
+}
+
+.card {
+  margin-bottom: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.section-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #333;
+}
+
+.input-section {
+  width: 100%;
+}
+
+.input-section label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 500;
+  color: #333;
+}
+
+.engine-section {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.engine-section label {
+  font-weight: 500;
+  color: #333;
+}
+
+.button-section {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.performance-card {
+  margin-top: 20px;
+}
+
+.performance-subcard {
+  background-color: #fafafa;
+  border-radius: 8px;
+}
+
+.evaluation-section {
+  margin-top: 20px;
+  padding: 16px;
+  background-color: #fafafa;
+  border-radius: 8px;
+}
+
+.subsection-title {
+  margin-bottom: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+}
+
+.evaluation-list {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.evaluation-list li {
+  margin-bottom: 8px;
+  line-height: 1.5;
+  color: #555;
+}
+
+.test-cases-card {
+  margin-top: 20px;
+}
+
+.test-cases {
+  padding: 16px 0;
+}
+
+.integration-card {
+  margin-top: 20px;
+}
+
+.integration-content {
+  padding: 16px 0;
+}
+
+.integration-content h3 {
+  margin: 16px 0 12px 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+}
+
+.integration-content ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.integration-content li {
+  margin-bottom: 8px;
+  line-height: 1.5;
+  color: #555;
+}
+
+.code-example {
+  margin: 16px 0;
+  padding: 16px;
+  background-color: #f6f8fa;
+  border-radius: 8px;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-x: auto;
+  color: #333;
+}
+
+.code-example pre {
+  margin: 0;
+}
+
+// 响应式设计
+@media (max-width: 768px) {
+  .tts-comparison-page {
+    padding: 10px;
+  }
+  
+  .engine-section {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  
+  .button-section {
+    justify-content: center;
+  }
+}

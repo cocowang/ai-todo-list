@@ -1,0 +1,181 @@
+/* 全局样式重置 */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #EAE5FF;
+  background-attachment: fixed;
+  color: #333;
+  line-height: 1.6;
+  /* 确保背景覆盖整个可视区域 */
+  min-height: 100vh;
+}
+
+/* 全局滚动条样式 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a1a1a1;
+}
+
+/* 渐变相关CSS变量 */
+:root {
+  --gradient-primary-start: #3C1EF2;
+  --gradient-primary-end: #D732A8;
+  --gradient-hover-start: #3218D9;
+  --gradient-hover-end: #C42CA2;
+}
+
+/* 全局渐变样式 */
+.gradient-bg {
+  background: var(--gradient-primary-start);
+  background: -webkit-linear-gradient(135deg, var(--gradient-primary-start) 0%, var(--gradient-primary-end) 100%);
+  background: linear-gradient(135deg, var(--gradient-primary-start) 0%, var(--gradient-primary-end) 100%);
+}
+
+.gradient-bg:hover {
+  background: var(--gradient-hover-start);
+  background: -webkit-linear-gradient(135deg, var(--gradient-hover-start) 0%, var(--gradient-hover-end) 100%);
+  background: linear-gradient(135deg, var(--gradient-hover-start) 0%, var(--gradient-hover-end) 100%);
+}
+
+/* 全局按钮样式 */
+.ant-btn {
+  border-radius: 8px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+/* 主要按钮渐变样式 */
+.ant-btn-primary {
+  background: var(--gradient-primary-start);
+  background: -webkit-linear-gradient(135deg, var(--gradient-primary-start) 0%, var(--gradient-primary-end) 100%);
+  background: linear-gradient(135deg, var(--gradient-primary-start) 0%, var(--gradient-primary-end) 100%);
+  border: none;
+
+  &:hover,
+  &:focus {
+    background: var(--gradient-hover-start);
+    background: -webkit-linear-gradient(135deg, var(--gradient-hover-start) 0%, var(--gradient-hover-end) 100%);
+    background: linear-gradient(135deg, var(--gradient-hover-start) 0%, var(--gradient-hover-end) 100%);
+    border: none;
+  }
+}
+
+/* 全局卡片样式 */
+.ant-card {
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  border: none;
+  transition: all 0.3s ease;
+}
+
+/* 全局输入框样式 */
+.ant-input,
+.ant-select-selector,
+.ant-picker,
+.ant-input-number {
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+/* 全局标签样式 */
+.ant-tag {
+  border-radius: 4px;
+  font-weight: 400;
+}
+
+/* 全局模态框样式 */
+.ant-modal {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* 全局表单样式 */
+.ant-form-item-label > label {
+  font-weight: 500;
+  color: #333;
+}
+
+/* 全局列表样式 */
+.ant-list-item {
+  border-bottom: 1px solid #f0f0f0;
+  padding: 16px 0;
+}
+
+.ant-list-item:last-child {
+  border-bottom: none;
+}
+
+/* 全局加载样式 */
+.ant-spin {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 200px;
+}
+
+/* 全局空状态样式 */
+.empty-state {
+  text-align: center;
+  padding: 60px 0;
+  color: #999;
+  background-color: #fafafa;
+  border-radius: 8px;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .app-content {
+    padding: 12px !important;
+  }
+
+  .page-title {
+    font-size: 24px !important;
+  }
+
+  .profile-content {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+
+  .filter-row {
+    flex-direction: column !important;
+    gap: 12px !important;
+  }
+
+  .filter-item {
+    width: 100% !important;
+    min-width: auto !important;
+  }
+
+  .task-header {
+    flex-wrap: wrap !important;
+  }
+
+  .task-meta {
+    margin-left: 0 !important;
+    margin-top: 8px !important;
+  }
+}

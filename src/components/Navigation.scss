@@ -1,0 +1,101 @@
+.app-layout {
+  min-height: 100vh;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  background: var(--gradient-primary-start);
+  background: -webkit-linear-gradient(135deg, var(--gradient-primary-start) 0%, var(--gradient-primary-end) 100%);
+  background: linear-gradient(135deg, var(--gradient-primary-start) 0%, var(--gradient-primary-end) 100%);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+
+  .header-left {
+    display: flex;
+    align-items: center;
+  }
+
+  .menu-toggle {
+    color: white;
+    font-size: 20px;
+    margin-right: 16px;
+
+    &:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+
+    .logo-text {
+      color: white;
+      font-size: 20px;
+      font-weight: bold;
+      margin: 0;
+    }
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    .username {
+      color: white;
+      font-size: 16px;
+      font-weight: 500;
+    }
+  }
+}
+
+.app-sider {
+  background-color: white;
+  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.08);
+
+  .app-menu {
+    border-right: none;
+    height: 100%;
+    padding: 16px 0;
+
+    .ant-menu-item {
+      margin: 4px 0;
+      border-radius: 8px;
+      margin-right: 8px;
+      transition: all 0.3s ease;
+
+      &:hover {
+        background-color: #f0f0f0;
+      }
+
+      &.ant-menu-item-selected {
+        background: var(--gradient-primary-start);
+        background: -webkit-linear-gradient(135deg, var(--gradient-primary-start) 0%, var(--gradient-primary-end) 100%);
+        background: linear-gradient(135deg, var(--gradient-primary-start) 0%, var(--gradient-primary-end) 100%);
+        color: white;
+
+        .anticon {
+          color: white;
+        }
+
+        &:hover {
+          background: var(--gradient-hover-start);
+          background: -webkit-linear-gradient(135deg, var(--gradient-hover-start) 0%, var(--gradient-hover-end) 100%);
+          background: linear-gradient(135deg, var(--gradient-hover-start) 0%, var(--gradient-hover-end) 100%);
+        }
+      }
+    }
+  }
+}
+
+.app-content {
+  padding: 24px;
+  background-color: transparent;
+  min-height: calc(100vh - 64px);
+}
